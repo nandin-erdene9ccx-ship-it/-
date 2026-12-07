@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Физик ЭЕШ — шалгалтын загвар</title>
+<style>
+:root{--bg:#f7f6f2;--fg:#1d2327;--mut:#5d676f;--card:#fff;--ln:#dcdad2;--ac:#1f5fbf;--acbg:#e8f0fc;--ok:#1a7f4b;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--fg:#e8eaec;--mut:#9aa4ab;--card:#1e2327;--ln:#363d43;--ac:#7aa9f0;--acbg:#1d2b40;--ok:#5cc58b;--okbg:#17301f;--bad:#f08a82;--badbg:#3a1d1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181b;--fg:#e8eaec;--mut:#9aa4ab;--card:#1e2327;--ln:#363d43;--ac:#7aa9f0;--acbg:#1d2b40;--ok:#5cc58b;--okbg:#17301f;--bad:#f08a82;--badbg:#3a1d1a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:4px 0 2px}h2{font-size:1.1rem;margin:14px 0 6px}
+.sub,.note{color:var(--mut);font-size:.9rem}.sub{margin:0 0 10px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+nav button,.btn{font:inherit;border:1px solid var(--ln);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:10px;cursor:pointer}
+nav button.on,.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+:root:not([data-theme="light"]) nav button.on,:root:not([data-theme="light"]) .btn.pri{color:#0d1722}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0;flex:1 1 140px}
+input.sm{flex:0 0 110px}
+.qh{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:.85rem;color:var(--mut)}
+.bd{padding:1px 9px;border-radius:99px;background:var(--acbg);color:var(--ac);font-weight:600}
+.qt{font-weight:600;margin:0 0 8px}
+.opt{display:flex;gap:8px;padding:7px 10px;border:1px solid var(--ln);border-radius:9px;margin:5px 0;cursor:pointer}
+.opt input{margin-top:5px}.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.exp{margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--acbg);font-size:.92rem}
+.sub-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.sub-i label{flex:1 1 260px}
+.v{font-size:.88rem;font-weight:600}.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}
+.score{font-size:2rem;font-weight:700;margin:0}
+.bar{height:10px;border-radius:6px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}.bar i.w{background:var(--bad)}
+.tp{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:.93rem}
+.tip{border-left:4px solid var(--ac);padding:4px 10px;margin:8px 0;background:var(--acbg);border-radius:0 8px 8px 0;font-size:.93rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid var(--ln);padding:7px 8px;text-align:left;vertical-align:top}
+.key{display:none}.showkey .key{display:block}
+.line{display:inline-block;border-bottom:1px solid var(--fg);min-width:140px;margin:0 6px}
+.pq{margin:0 0 12px;break-inside:avoid}.pq p{margin:0 0 3px}.po{margin:1px 0 1px 18px}
+@media (max-width:520px){.tp{grid-template-columns:100px 1fr 54px}}
+@media print{:root{--bg:#fff;--fg:#000;--card:#fff;--ln:#999;--mut:#333}body{background:#fff;color:#000;font-size:11.5pt}nav,.noprint,.sub{display:none!important}.wrap{padding:0;max-width:none}.card{border:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Физик ЭЕШ — шалгалтын загвар</h1>
+<p class="sub">2024, 2025 оны ЭЕШ-ийн А хувилбартай ижил бүтэц: 1-р хэсэг 46 сонгох даалгавар (76 оноо), 2-р хэсэг 4 бодлого (24 оноо).</p>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+const LT=['A','B','C','D','E'];
+const TIPS={
+'Механик':'Хурд, хурдатгал, хүч, импульс, энергийн томьёог ялгаж сур. Бодлого бүрт юу хадгалагдахыг (импульс, энерги) эхлээд тодорхойл. Нэгжээ (см→м, кЖ→Ж) шалга.',
+'Дулаан ба хий':'Хийн хуулийн бодлогод температурыг заавал Кельвинээр (T=t+273) бич. Q=cmΔt, термодинамикийн I хууль ΔU=Q−A, изобарт A=pΔV.',
+'Цахилгаан':'Цуваа: R=R₁+R₂, гүйдэл ижил. Зэрэгцээ: 1/R=1/R₁+1/R₂, хүчдэл ижил. Дараа нь I=U/R, P=I²R, Q=U²t/R.',
+'Соронзон':'Ампер F=BIL·sinα, Лоренц F=qvB·sinα. Чиглэлийг зүүн гарын дүрмээр тодорхойл.',
+'Долгион':'v=λν, T=1/ν. Доплерийн томьёонд ойртох үед хүлээн авах давтамж өснө (хуваарьт c−v_эх).',
+'Оптик':'Линз, толины томьёо 1/a+1/b=1/f; хотгор толины f=R/2. Бүрэн ойлтын хязгаарт n=1/sinα.',
+'Орчин үеийн физик':'Хагас задралын үед үлдэх хувь 1/2ⁿ. Цөмийн тэмдэглэгээ: протон Z, нейтрон A−Z.'
+};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=rng(1);const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pk=a=>a[Math.floor(R()*a.length)];
+const sup={'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+function f(x){if(typeof x==='string')return x;if(x===0)return'0';const a=Math.abs(x);
+if(a<0.01||a>=1e5){const e=Math.floor(Math.log10(a));const m=+(x/10**e).toPrecision(3);return String(m).replace('.',',')+'·10'+String(e).split('').map(c=>sup[c]).join('')}
+return String(+x.toPrecision(3)).replace('.',',')}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const G=[
+()=>{const a=ri(2,5),t=ri(3,8);return{t:'Механик',p:2,q:`Бие тайван байдлаас ${a} м/с² хурдатгалтай ${t} с хөдөлбөл туулах зам хэд вэ?`,c:a*t*t/2,w:[a*t,a*t*t,a*t/2,a*t*t/4],u:'м',e:'s=at²/2'}},
+()=>{const v1=ri(2,5)*2,t1=ri(2,4),v2=ri(1,4)*2+1,t2=ri(3,6);return{t:'Механик',p:1,q:`Бие ${v1} м/с хурдтай ${t1} с, дараа нь ${v2} м/с хурдтай ${t2} с хөдөлбөл нийт хугацааны дундаж хурд хэд вэ?`,c:(v1*t1+v2*t2)/(t1+t2),w:[(v1+v2)/2,v1*t1+v2*t2,(v1*t2+v2*t1)/(t1+t2),Math.abs(v1-v2)],u:'м/с',e:'v=(s₁+s₂)/(t₁+t₂); хурдны арифметик дундаж биш.'}},
+()=>{const m1=ri(1,4),m2=ri(1,4)+4,d=ri(2,6)*5;return{t:'Механик',p:2,q:`${m1} кг ба ${m2} кг масстай хоёр бөмбөлгийн төвүүд ${d} м зайтай. Системийн массын төв 1-р биеэс хэдэн м зайд байх вэ?`,c:m2*d/(m1+m2),w:[m1*d/(m1+m2),d/2,m2*d/m1,d*(m1+m2)/m2],u:'м',e:'x=(m₁·0+m₂·d)/(m₁+m₂)'}},
+()=>{const F=ri(2,6)*10,d1=ri(15,25),d2=ri(2,5);return{t:'Механик',p:2,q:`Хадаас таслах бахийг ${F} Н хүчээр, эргэлтийн тэнхлэгээс ${d1} см зайд барьж, хадаас тэнхлэгээс ${d2} см зайд оршино. Бахинаас хадаасанд үйлчлэх хүчийг ол.`,c:F*d1/d2,w:[F*d2/d1,F*d1,F*d1/(d1+d2),F*(d1+d2)/d2],u:'Н',e:'Моментийн дүрэм F₁d₁=F₂d₂'}},
+()=>{const m=ri(2,5),F=ri(2,5)*10;return{t:'Механик',p:1,q:`${m} кг биеийг хэвтээ гадарга дээр ${F} Н хүчээр татав. Үрэлтийн коэффициент 0,2 бол хурдатгал хэд вэ? (g=10 м/с²)`,c:F/m-2,w:[F/m,F/m+2,(F-2)/m,F/(m+2)],u:'м/с²',e:'ma=F−μmg'}},
+()=>{const m=ri(2,9),v=ri(3,9);return{t:'Механик',p:1,q:`${m} кг масстай бие ${v} м/с хурдтай хөдөлж байна. Хөдөлгөөний тоо хэмжээг ол.`,c:m*v,w:[m*v/2,m*v*v,m/v,m*v*v/2],u:'кг·м/с',e:'p=mv'}},
+()=>{const m1=ri(2,4),m2=ri(1,3),v1=ri(4,8),v2=ri(2,3);return{t:'Механик',p:2,q:`${m1} кг масстай бие ${v1} м/с, ${m2} кг масстай бие ${v2} м/с хурдтай өөд өөдөөсөө хөдөлж мөргөлдөөд хамт хөдөллөө. Хамтын хурд хэд вэ?`,c:(m1*v1-m2*v2)/(m1+m2),w:[(m1*v1+m2*v2)/(m1+m2),(m1*v1-m2*v2)/m1,(v1+v2)/2,(m1*v1-m2*v2)/m2],u:'м/с',e:'Импульсийн хадгалалт (чиглэлд анхаар): m₁v₁−m₂v₂=(m₁+m₂)v'}},
+()=>{const m=pk([1000,1500,2000]),v=pk([10,20,30]),E=m*v*v/2;return{t:'Механик',p:1,q:`Машин ${v} м/с хурдтай хөдөлж байхад кинетик энерги нь ${f(E)} Ж байв. Машины массыг ол.`,c:m,w:[E/v/v,E/v,2*E/v,m*10],u:'кг',e:'m=2Eₖ/v²'}},
+()=>{const D=pk([5,20,45]),h2=ri(0,8)*5,h1=h2+D,v=Math.sqrt(20*D);return{t:'Механик',p:2,q:`Үрэлтгүй гадаргаар ${h1} м өндрөөс тайван байдлаас гулссан бие ${h2} м өндөрт хэдэн хурдтай болох вэ? (g=10 м/с²)`,c:v,w:[Math.sqrt(20*h1),Math.sqrt(10*D),D,2*v],u:'м/с',e:'mg(h₁−h₂)=mv²/2'}},
+()=>{const m=ri(2,5),t1=ri(1,4)*10,t2=t1+ri(2,6)*10,c=4.2*m*(t2-t1);return{t:'Дулаан ба хий',p:2,q:`${m} кг усыг ${t1}℃-аас ${t2}℃ хүртэл халаахад хэдэн кЖ дулаан хэрэгтэй вэ? (c=4200 Ж/(кг·℃))`,c:c,w:[c*10,c/10,c*2,4.2*m*t2],u:'кЖ',e:'Q=cmΔt'}},
+()=>{const P=ri(1,4)*100,V1=ri(2,3)*4,k=pk([2,4]);return{t:'Дулаан ба хий',p:1,q:`Тогтмол температурт идеал хийн эзлэхүүнийг ${V1} л-ээс ${V1/k} л болгож багасгав. Анхны даралт ${P} кПа бол эцсийн даралт хэд вэ?`,c:P*k,w:[P/k,P*k*k,P*(k+1),P+k],u:'кПа',e:'Бойль-Мариот: p₁V₁=p₂V₂'}},
+()=>{const m=pk([20,40,60]),V=pk([0.831,1.662]),t=pk([17,27,47]),P=m/2*8.31*(t+273)/V/1000;return{t:'Дулаан ба хий',p:2,q:`${V} м³ эзлэхүүнтэй саванд ${t}℃ температуртай ${m} г устөрөгч байв. Даралтыг ол. (μ=2 г/моль, R=8,31)`,c:P,w:[P/2,P*2,m/2*8.31*t/V/1000,P*10],u:'кПа',e:'pV=(m/μ)RT, T=t+273 К'}},
+()=>{const Q=ri(5,10)*100,A=ri(1,4)*100;return{t:'Дулаан ба хий',p:1,q:`Идеал хийд ${Q} Ж дулаан өгөхөд хий ${A} Ж ажил хийв. Дотоод энерги хэдээр өөрчлөгдсөн бэ?`,c:Q-A,w:[Q+A,A-Q,Q,A],u:'Ж',e:'Q=ΔU+A'}},
+()=>{const [T1,T2]=pk([[400,300],[500,300],[600,300]]),Q1=pk([120,240,480]),A=Q1*(1-T2/T1),Q2=Q1-A,s=(x,y)=>`${f(x)} кЖ; ${f(y)} кЖ`;return{t:'Дулаан ба хий',p:2,q:`Карногийн идеал хөдөлгүүр нэг циклд халаагчаас ${Q1} кЖ дулаан авав. Халаагчийн температур ${T1} К, хөргөгчийнх ${T2} К. Гүйцэтгэх ажил ба хөргөгчид өгөх дулааныг ол.`,c:s(A,Q2),w:[s(Q1*T2/T1,Q1),s(Q1*T1/T2,Q1*T1/T2-Q1),s(A,A),s(A*2,Q2*2),s(Q1/2,Q1/4),s(A/2,Q2+A)],e:'η=1−T₂/T₁, A=ηQ₁, Q₂=Q₁−A'}},
+()=>{const V=pk([9,12,18]),R1=pk([3,5,10]),R2=pk([6,10,15]);return{t:'Цахилгаан',p:1,q:`Хүчдэл хуваагч хэлхээ R₁=${R1} Ом ба R₂=${R2} Ом-оос тогтоно. Оролтын хүчдэл ${V} В бол R₂ дээрх гаралтын хүчдэл хэд вэ?`,c:V*R2/(R1+R2),w:[V*R1/(R1+R2),V,V*R2/R1,V*(R1+R2)/R2],u:'В',e:'U₂=U·R₂/(R₁+R₂)'}},
+()=>{const R1=ri(2,6),R2=pk([3,6,12]),R3=pk([6,12]);return{t:'Цахилгаан',p:2,q:`R₁=${R1} Ом эсэргүүцэл нь зэрэгцээ залгасан R₂=${R2} Ом ба R₃=${R3} Ом-той цуваа холбогдсон. Нийт эсэргүүцэл хэд вэ?`,c:R1+R2*R3/(R2+R3),w:[R1+R2+R3,R1+(R2+R3)/2,(R1+R2)*R3/(R1+R2+R3),R1*R2*R3/(R1+R2+R3)],u:'Ом',e:'R=R₁+R₂R₃/(R₂+R₃)'}},
+()=>{const U=pk([6,12,24]),R=pk([4,6,8,12]),t=ri(2,6)*10;return{t:'Цахилгаан',p:2,q:`${R} Ом эсэргүүцэлтэй резисторт ${U} В хүчдэл ${t} с үйлчлэхэд ялгарах дулааныг ол.`,c:U*U*t/R,w:[U*t/R,U*U/R,U*R*t,U*U*R*t],u:'Ж',e:'Q=U²t/R'}},
+()=>{const q=ri(2,5),F=ri(2,9)*0.3;return{t:'Цахилгаан',p:1,q:`${q}·10⁻⁶ Кл эерэг цэнэгт ${f(F)} Н хүч үйлчилж байвал тухайн цэг дэх цахилгаан орны хүчлэг хэд вэ?`,c:F/(q*1e-6),w:[F*q*1e-6,q*1e-6/F,F/(q*1e-6)*10,F/(q*1e-6)/10],u:'Н/Кл',e:'E=F/q'}},
+()=>{const B=pk([1,2,3]),L=ri(2,6),I=ri(1,5)*0.5,F=B*I*L;return{t:'Соронзон',p:2,q:`${B} Тл индукцтэй соронзон орны шугамд перпендикуляр байрласан ${L} м урттай дамжуулагчид ${f(F)} Н хүч үйлчилж байв. Гүйдлийн хүчийг ол.`,c:I,w:[F*B*L,F*B/L,F*L/B,F/(B+L)],u:'А',e:'F=BIL тул I=F/(BL)'}},
+()=>{const n0=pk([500,620,700]),vs=pk([20,30,40]);return{t:'Долгион',p:2,q:`${vs} м/с хурдтай эмнэлгийн тэрэг ${n0} Гц дуу гаргаж, зогсож буй хүний дэргэд ойртож явна. Хүн ямар давтамж хүлээн авах вэ? (дууны хурд 340 м/с)`,c:n0*340/(340-vs),w:[n0*340/(340+vs),n0,n0*(340+vs)/340,n0*(340-vs)/340],u:'Гц',e:'ν=ν₀·c/(c−v_эх)'}},
+()=>{const f0=pk([10,15,20,30]),k=pk([1.5,2,3]),a=f0*k,b=f0*k/(k-1);return{t:'Оптик',p:2,q:`Хотгор толины муруйлтын радиус ${2*f0} см. Бие толиноос ${a} см зайд байрлавал дүрс толиноос хэдэн см зайд үүсэх вэ?`,c:b,w:[a*f0/(a+f0),a-f0,b/2,-b],u:'см',e:'f=R/2, 1/a+1/b=1/f'}},
+()=>{const s=pk([0.5,0.6,0.8]);return{t:'Оптик',p:2,q:`Шилнээс агаарт гэрэл нэвтрэхэд бүрэн ойлтын хязгаарын өнцгийн синус ${s} бол шилний хугарлын илтгэгч хэд вэ?`,c:1/s,w:[s,1+s,1/(1-s),s*s],e:'n=1/sinα'}},
+()=>{const T=pk([2,5,10,20]),n=ri(2,4);return{t:'Орчин үеийн физик',p:2,q:`Хагас задралын үе нь ${T} жил бодис ${n*T} жилийн дараа хэдэн хувь нь задрах вэ?`,c:(1-0.5**n)*100,w:[0.5**n*100,100/n,100*(1-1/n),100/2**(n-1)],u:'%',e:'Үлдэх хэсэг 1/2ⁿ, задрах хэсэг 1−1/2ⁿ'}}
+];
+// [шошго, зөв утга, оноо, аравтын орон]
+const P=[
+()=>{const [h,v0,m,t]=pk([[30,20,.2,5],[25,20,.5,4],[20,30,.1,6]]),v1=v0-10;return{t:'Механик',q:`${h} м өндөр байгаа ${m} кг масстай биеийг ${v0} м/с анхны хурдтай эгц дээш шидэв (g=10 м/с²).`,it:[['Шидсэнээс 1 с-ийн дараах кинетик энерги, Ж',m*v1*v1/2,1,1],['Хамгийн дээд цэгт хүрэх хугацаа, с',v0/10,1,1],['Хамгийн дээд цэг дэх потенциал энерги, Ж',m*10*(h+v0*v0/20),2,1],[`${t} с-ийн дараах потенциал энерги, Ж`,m*10*(h+v0*t-5*t*t),2,1]]}},
+()=>{const m=pk([8,16,32]),t1=pk([17,27,37]),t2=t1+pk([60,100,150]),n=m/32,A=n*8.31*(t2-t1)/1000;return{t:'Дулаан ба хий',q:`3·10⁵ Па даралттай, ${t1}℃ температуртай ${m} г хүчилтөрөгчийг (μ=32 г/моль, R=8,31, 5 чөлөөний зэрэгтэй) изобараар ${t2}℃ хүртэл халаав.`,it:[['Анхны эзлэхүүн V₁, л',n*8.31*(t1+273)/3e5*1000,2,1],['Хийн гүйцэтгэх ажил A, кЖ',A,2,2],['Дотоод энергийн өөрчлөлт ΔU, кЖ',2.5*A,1,2],['Авсан дулаан Q, кЖ',3.5*A,1,2]]}},
+()=>{const R1=pk([10,20]),R4=pk([10,15]),[R2,R3]=pk([[6,6],[6,3],[12,6],[4,12]]),U=pk([6,12]),Rp=R2*R3/(R2+R3),IA=U/Rp;return{t:'Цахилгаан',q:`R₁=${R1} Ом нь зэрэгцээ R₂=${R2} Ом, R₃=${R3} Ом-той, тэдэнтэй цуваа R₄=${R4} Ом залгагдсан. Зэрэгцээ хэсгийн хүчдэл (идеал вольтметр) ${U} В.`,it:[['Ерөнхий эсэргүүцэл, Ом',R1+Rp+R4,2,1],['R₂-оор гүйх гүйдэл, А',U/R2,1,2],['Амперметрийн заалт, А',IA,1,2],['R₄ дээр ялгарах чадал, Вт',IA*IA*R4,2,1]]}},
+()=>{const f0=pk([8,10,15,20]),a=f0*3,H=pk([6,8,10,12]),b=1.5*f0;return{t:'Оптик',q:`${H} см өндөртэй биеийг фокусын зай ${f0} см цуглуулагч линзээс ${a} см зайд байрлуулав.`,it:[['Линзээс дүрс хүртэлх зай b, см',b,2,1],['Дүрсийн өндөр h, см',H*b/a,2,1],['Линзийн оптик хүч D, дптр',100/f0,1,1],['Линзийн өсгөлт k=b/a',b/a,1,2]]}}
+];
+function mk(g){const o=g(),fm=x=>typeof x==='number'?f(x)+(o.u?' '+o.u:''):x,c=fm(o.c),s=new Set([c]);o.w.forEach(x=>s.add(fm(x)));
+let k=0;const ks=[2,.5,3,.25,1.5,4,.1,10];while(s.size<5&&typeof o.c==='number'&&k<16)s.add(fm(o.c*ks[k++%8]));
+const op=shuf([c,...[...s].filter(x=>x!==c).slice(0,4)]);return{t:o.t,p:o.p,q:o.q,o:op,a:op.indexOf(c),e:o.e}}
+function build(s){R=rng(s*7919+13);const m=[];G.forEach(g=>{m.push(mk(g));m.push(mk(g))});return{m,p:P.map(g=>g())}}
+const $=s=>document.querySelector(s);
+function h(t,p,...c){const e=document.createElement(t);for(const k in(p||{})){if(k==='class')e.className=p[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),p[k]);else e.setAttribute(k,p[k])}c.flat().forEach(x=>{if(x!=null)e.append(x)});return e}
+let mode='online',ex=null,seed=Math.floor(Math.random()*900)+100,ans1=[],ans2=[],done=false,name='',cls='',result=null,saveState='',db=null,uid=null,teacher=false,rows=[],subscribed=false,showKey=false;
+const dec=(x,d)=>f(+x.toFixed(d));
+const chk=(s,x)=>{const v=parseFloat(String(s||'').replace(',','.'));return isFinite(v)&&Math.abs(v-x[1])<=Math.max(0.03*Math.abs(x[1]),0.5*10**-x[3])};
+function nav(){const n=$('#nav');n.replaceChildren();const tabs=[['online','Онлайн ажил'],['print','Хэвлэх хувилбар']];if(teacher)tabs.push(['teacher','Багшийн самбар']);
+tabs.forEach(([k,v])=>n.append(h('button',{class:mode===k?'on':'',onclick:()=>{mode=k;render()}},v)))}
+function start(){const v=parseInt($('#sd').value);seed=v>0?v:seed;name=$('#nm').value;cls=$('#cl').value;ex=build(seed);ans1=Array(46).fill(null);ans2=Array(16).fill('');done=false;result=null;saveState='';render()}
+function qCard(q,i){const c=h('div',{class:'card'});c.append(h('div',{class:'qh'},h('span',{class:'bd'},q.p+' оноо'),h('span',null,'№'+(i+1)+' · '+q.t)));c.append(h('p',{class:'qt'},q.q));
+q.o.forEach((o,j)=>{const inp=h('input',{type:'radio',name:'q'+i});if(ans1[i]===j)inp.checked=true;if(done)inp.disabled=true;inp.addEventListener('change',()=>{ans1[i]=j});
+let cl='opt';if(done){if(j===q.a)cl+=' ok';else if(ans1[i]===j)cl+=' bad'}c.append(h('label',{class:cl},inp,h('span',null,LT[j]+'. '+o)))});
+if(done&&ans1[i]!==q.a)c.append(h('div',{class:'exp'},(ans1[i]==null?'Хариулаагүй. ':'')+'Зөв хариу: '+LT[q.a]+'. '+(q.e||'')));return c}
+function p2Card(q,i){const c=h('div',{class:'card'});c.append(h('div',{class:'qh'},h('span',{class:'bd'},'2.'+(i+1)+' · 6 оноо'),h('span',null,q.t)));c.append(h('p',{class:'qt'},q.q));
+q.it.forEach((x,j)=>{const k=i*4+j,inp=h('input',{type:'text',inputmode:'decimal',class:'sm',value:ans2[k]});if(done)inp.disabled=true;inp.addEventListener('input',()=>{ans2[k]=inp.value});
+const r=h('div',{class:'sub-i'},h('label',null,(j+1)+'. '+x[0]+' ('+x[2]+' оноо)'),inp);
+if(done){const ok=chk(ans2[k],x);r.append(h('span',{class:'v '+(ok?'ok':'bad')},ok?'✓':'✗ Зөв: '+dec(x[1],x[3])))}c.append(r)});return c}
+function compute(){const by={};let sc=0,tot=0;const wrong=[];const add=(t,e,p)=>{by[t]=by[t]||[0,0];by[t][0]+=e;by[t][1]+=p;sc+=e;tot+=p};
+ex.m.forEach((q,i)=>{const ok=ans1[i]===q.a;add(q.t,ok?q.p:0,q.p);if(!ok)wrong.push(String(i+1))});
+ex.p.forEach((q,i)=>q.it.forEach((x,j)=>{const ok=chk(ans2[i*4+j],x);add(q.t,ok?x[2]:0,x[2]);if(!ok)wrong.push('2.'+(i+1)+'.'+(j+1))}));
+return{name:name.trim(),cls:cls.trim(),seed,score:sc,total:tot,byTopic:by,wrong,at:Date.now()}}
+async function save(r){if(!db||!uid)return'local';try{const ref=db.collection('results').doc(uid);let d={};try{const s=await ref.get();d=(s&&typeof s.data==='function'?s.data():null)||{}}catch(e){}
+const at=(d.attempts||[]).slice(-9);at.push(r);await ref.set({name:r.name,cls:r.cls,latest:r,attempts:at});return'ok'}catch(e){return'err'}}
+async function submit(){if(!name.trim()){$('#msg').textContent='Эхлээд нэрээ бичээд эхлүүлнэ үү.';return}result=compute();done=true;saveState='saving';render();saveState=await save(result);render();window.scrollTo(0,0)}
+function resultCard(){const r=result,pct=Math.round(r.score/r.total*100),c=h('div',{class:'card'});
+c.append(h('p',{class:'score'},r.score+' / '+r.total+' оноо'),h('p',{class:'note'},'Хувилбар №'+r.seed+' · '+pct+'%'));
+const st={saving:'Дүнг багшид илгээж байна…',ok:'Дүн багшид илгээгдлээ.',err:'Дүнг илгээж чадсангүй. Дахин оролдоно уу.',local:'Дүн зөвхөн энэ хуудсан дээр харагдаж байна (багшид илгээгдэхгүй).'}[saveState];if(st)c.append(h('p',{class:'note'},st));
+c.append(h('h2',null,'Сэдвээр (оноогоор)'));const weak=[];
+Object.entries(r.byTopic).forEach(([t,[o,n]])=>{const p=Math.round(o/n*100);if(p<70)weak.push(t);c.append(h('div',{class:'tp'},h('span',null,t),h('div',{class:'bar'},h('i',{class:p<70?'w':'',style:'width:'+p+'%'})),h('span',null,o+'/'+n)))});
+if(weak.length){c.append(h('h2',null,'Зөвлөгөө'));weak.forEach(t=>c.append(h('div',{class:'tip'},h('b',null,t+': '),TIPS[t])))}else c.append(h('p',null,'Бүх сэдэв 70%-аас дээш байна. Сайн байна!'));
+c.append(h('div',{class:'row noprint',style:'margin-top:10px'},h('button',{class:'btn pri',onclick:()=>{ex=null;done=false;seed=Math.floor(Math.random()*900)+100;render();window.scrollTo(0,0)}},'Өөр хувилбар')));return c}
+function online(m){
+if(!ex){const c=h('div',{class:'card'});c.append(h('div',{class:'row'},h('input',{type:'text',id:'nm',placeholder:'Нэр',value:name}),h('input',{type:'text',id:'cl',placeholder:'Анги',value:cls}),h('input',{type:'number',id:'sd',class:'sm',min:'1',value:seed,title:'Хувилбарын дугаар'})));
+c.append(h('p',{class:'note'},'Хувилбарын дугаар ижил бол даалгавар ижил гарна (хэвлэсэн хувилбартай таарна). 46 сонгох + 4 бодлого, 100 оноо.'),h('div',{class:'row'},h('button',{class:'btn pri',onclick:start},'Эхлэх')));m.append(c);return}
+if(done)m.append(resultCard());else m.append(h('p',{class:'note'},'Хувилбар №'+seed+' · '+name));
+m.append(h('h2',null,'1-р хэсэг · 46 сонгох даалгавар (76 оноо)'));ex.m.forEach((q,i)=>m.append(qCard(q,i)));
+m.append(h('h2',null,'2-р хэсэг · 4 бодлого (24 оноо)'),h('p',{class:'note'},'Хариуг тоогоор бич (таслал эсвэл цэг). 3%-ийн алдааг зөвшөөрнө.'));ex.p.forEach((q,i)=>m.append(p2Card(q,i)));
+if(!done)m.append(h('div',{class:'row'},h('button',{class:'btn pri',onclick:submit},'Илгээх')),h('p',{id:'msg',class:'note'}))}
+function printView(m){const e=ex||build(seed);
+m.append(h('div',{class:'row noprint'},h('input',{type:'number',id:'psd',class:'sm',min:'1',value:seed}),h('button',{class:'btn',onclick:()=>{const v=parseInt($('#psd').value);if(v>0){seed=v;ex=null;render()}}},'Хувилбар солих'),h('button',{class:'btn',onclick:()=>{showKey=!showKey;render()}},showKey?'Түлхүүр нуух':'Түлхүүр харуулах')),h('p',{class:'note noprint'},'Хэвлэхдээ хуудасны Export → PDF товчийг ашиглана уу. Хувилбарын дугаар: '+seed));
+const s=h('div',{class:'card'+(showKey?' showkey':'')});s.append(h('h2',null,'Физик — Хувилбар №'+seed),h('p',null,'Нэр:',h('span',{class:'line'}),' Анги:',h('span',{class:'line',style:'min-width:60px'}),' Огноо:',h('span',{class:'line',style:'min-width:90px'})));
+s.append(h('p',{class:'note'},'g=10 м/с². 1-р хэсэг: 46 даалгавар, нэг зөв хариулт (76 оноо). 2-р хэсэг: 4 бодлого (24 оноо).'),h('h2',null,'НЭГДҮГЭЭР ХЭСЭГ'));
+e.m.forEach((q,i)=>{const d=h('div',{class:'pq'},h('p',null,h('b',null,(i+1)+'. '),q.q+' ('+q.p+' оноо)'));q.o.forEach((o,j)=>d.append(h('div',{class:'po'},LT[j]+'. '+o)));s.append(d)});
+s.append(h('h2',null,'ХОЁРДУГААР ХЭСЭГ'));e.p.forEach((q,i)=>{const d=h('div',{class:'pq'},h('p',null,h('b',null,'2.'+(i+1)+' '),q.q));q.it.forEach((x,j)=>d.append(h('div',{class:'po'},(j+1)+'. '+x[0]+' = ______ ('+x[2]+' оноо)')));s.append(d)});
+const k=h('div',{class:'key'});k.append(h('h2',null,'Хариуны түлхүүр (багшид)'),h('p',null,e.m.map((q,i)=>(i+1)+'-'+LT[q.a]).join('  ·  ')));
+e.p.forEach((q,i)=>k.append(h('p',null,'2.'+(i+1)+': '+q.it.map((x,j)=>(j+1)+') '+dec(x[1],x[3])).join('  '))));s.append(k);m.append(s)}
+function teacherView(m){const c=h('div',{class:'card'});c.append(h('h2',{style:'margin-top:0'},'Сурагчдын дүн'));
+if(!rows.length){c.append(h('p',{class:'note'},'Одоогоор дүн ирээгүй байна. Сурагчид холбоосоор орж ажиллаад илгээнэ.'));m.append(c);return}
+const lat=rows.map(r=>r.latest).filter(Boolean),avg=Math.round(lat.reduce((a,r)=>a+r.score/r.total,0)/lat.length*100);
+c.append(h('p',null,'Сурагч: '+lat.length+' · Дундаж: '+avg+'%'),h('h2',null,'Ангийн хүндэрсэн сэдвүүд'));
+const agg={};lat.forEach(r=>Object.entries(r.byTopic||{}).forEach(([t,[o,n]])=>{agg[t]=agg[t]||[0,0];agg[t][0]+=o;agg[t][1]+=n}));
+Object.entries(agg).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).forEach(([t,[o,n]])=>{const p=Math.round(o/n*100);c.append(h('div',{class:'tp'},h('span',null,t),h('div',{class:'bar'},h('i',{class:p<60?'w':'',style:'width:'+p+'%'})),h('span',null,p+'%')))});m.append(c);
+const t=h('table'),th=h('tr');['Нэр','Анги','Хув.','Дүн','Оролдлого','Сул сэдэв','Огноо'].forEach(x=>th.append(h('th',null,x)));t.append(th);
+lat.slice().sort((a,b)=>b.at-a.at).forEach(r=>{const src=rows.find(x=>x.latest===r),weak=Object.entries(r.byTopic||{}).filter(([k,[o,n]])=>o/n<0.7).map(([k])=>k).join(', ')||'—',tr=h('tr');
+[r.name,r.cls||'—',String(r.seed||'—'),r.score+'/'+r.total,String(src&&src.attempts?src.attempts.length:1),weak,new Date(r.at).toLocaleDateString()].forEach(x=>tr.append(h('td',null,x)));t.append(tr)});
+m.append(h('div',{class:'card scroll'},t))}
+function render(){nav();const m=$('#main');m.replaceChildren();if(mode==='online')online(m);else if(mode==='print')printView(m);else teacherView(m)}
+render();
+(async()=>{try{if(!window.claude)return;const u=await claude.use('user');if(u){try{teacher=!!(await u.canEdit())}catch(e){}try{uid=await u.id()}catch(e){}}
+db=await claude.use('db');
+if(teacher&&db&&!subscribed){subscribed=true;db.collection('results').onSnapshot(snap=>{const out=[];(snap.docs||[]).forEach(d=>{const v=typeof d.data==='function'?d.data():d;if(v)out.push(v)});rows=out;if(mode==='teacher')render()},()=>{})}
+nav()}catch(e){}})();
+</script>
+</body>
+</html>
